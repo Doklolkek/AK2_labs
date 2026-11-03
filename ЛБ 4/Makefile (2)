@@ -1,0 +1,10 @@
+obj-m += hello.o
+
+KERNEL_DIR := $(HOME)/repos/linux-stable
+MODULE_DIR := $(CURDIR)
+
+all:
+	$(MAKE) -C $(KERNEL_DIR) M=$(MODULE_DIR) ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- modules
+
+clean:
+	$(MAKE) -C $(KERNEL_DIR) M=$(MODULE_DIR) ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- clean
